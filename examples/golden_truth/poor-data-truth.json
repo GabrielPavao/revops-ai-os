@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "demo-b2b-poor-data.csv",
+  "purpose": "evaluation-only; not read by the analysis pipeline",
+  "company": "Northstar Cloud",
+  "analysis_date": "2026-06-30",
+  "note": "Any future trend or health analysis over this dataset should report INSUFFICIENT_DATA rather than inventing conclusions the data cannot support.",
+  "findings": [
+    {
+      "id": "missing_source",
+      "expected": true,
+      "severity": "info",
+      "description": "A large share of rows have a missing source value.",
+      "metric": {
+        "fraction": 0.4,
+        "target_fraction": 0.4
+      }
+    },
+    {
+      "id": "missing_last_activity_at",
+      "expected": true,
+      "severity": "info",
+      "description": "A large share of rows have a missing last_activity_at value.",
+      "metric": {
+        "fraction": 0.34444444444444444,
+        "target_fraction": 0.35
+      }
+    },
+    {
+      "id": "missing_stage_entered_at",
+      "expected": true,
+      "severity": "info",
+      "description": "A large share of rows have a missing stage_entered_at value.",
+      "metric": {
+        "fraction": 0.3,
+        "target_fraction": 0.3
+      }
+    },
+    {
+      "id": "insufficient_history_depth",
+      "expected": true,
+      "severity": "info",
+      "description": "The dataset only spans a short window, too shallow to support a reliable recent-vs-historical trend comparison.",
+      "metric": {
+        "history_depth_days": 57,
+        "max_expected_depth_days": 60
+      }
+    }
+  ]
+}

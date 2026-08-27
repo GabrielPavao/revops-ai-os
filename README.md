@@ -2,9 +2,10 @@
 
 **Open-source Revenue Intelligence for B2B companies.**
 
-> ⚠️ **Early-stage project.** RevOps AI OS is in pre-alpha (BUILD 0). It
-> currently provides a repository foundation only — no working data
-> pipeline, no metrics, no scoring, and no agents are implemented yet. See
+> ⚠️ **Early-stage project.** RevOps AI OS is in pre-alpha (BUILD 1). It
+> currently provides the repository foundation plus a synthetic demo
+> dataset generator — no validation, canonical data model, metrics,
+> scoring, or agents are implemented yet. See
 > [Current Status](#current-status) below before expecting any
 > functionality.
 
@@ -50,12 +51,21 @@ OPTIONAL LLM INTERPRETATION → ACTIONS
 
 ## Current status
 
-**BUILD 0 — Repository Foundation.** This build establishes the project
-layout, Python packaging, and contribution/security policies only. Nothing
-in this repository yet reads a CSV, computes a metric, or produces a
-finding. There is no CRM integration, no authentication, no billing, no
-database, no frontend, and no LLM integration yet — those are explicitly
-out of scope for this build.
+**BUILD 0 — Repository Foundation** established the project layout,
+Python packaging, and contribution/security policies.
+
+**BUILD 1 — Synthetic Golden Dataset Generator** (current) adds a
+deterministic generator for a fully synthetic B2B demo company
+("Northstar Cloud") producing three benchmark datasets — a healthy
+pipeline, a pipeline with 12 intentionally planted anomalies, and a
+deliberately low-quality/incomplete one — plus machine-readable golden
+truth for testing future stages against known answers. See
+[`docs/data-model/demo-datasets.md`](docs/data-model/demo-datasets.md).
+
+Nothing in this repository yet reads a *real* CSV, computes a metric, or
+produces a finding. There is no CRM integration, no authentication, no
+billing, no database, no frontend, and no LLM integration yet — those
+remain out of scope until later builds.
 
 ## Architecture overview
 
@@ -88,11 +98,11 @@ parts of the pipeline to work.
 
 ## Roadmap
 
-- **BUILD 0 — Repository Foundation** *(this build)*
-- **BUILD 1 — Synthetic Golden Dataset Generator** *(next)*
-- Future builds: validation, canonical data model, metrics engine, scoring,
-  detection, Pipeline Doctor agent, optional LLM interpretation layer, API,
-  and web frontend.
+- **BUILD 0 — Repository Foundation** *(done)*
+- **BUILD 1 — Synthetic Golden Dataset Generator** *(this build)*
+- **BUILD 2 — Canonical Revenue Data Model (CRDM)** *(next)*
+- Future builds: metrics engine, scoring, detection, Pipeline Doctor
+  agent, optional LLM interpretation layer, API, and web frontend.
 
 This roadmap reflects current intent and may change.
 

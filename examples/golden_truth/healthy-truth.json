@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "dataset": "demo-b2b-healthy.csv",
+  "purpose": "evaluation-only; not read by the analysis pipeline",
+  "company": "Northstar Cloud",
+  "analysis_date": "2026-06-30",
+  "note": "The future Pipeline Doctor should NOT invent critical findings when analyzing this dataset.",
+  "findings": [
+    {
+      "id": "proposal_bottleneck",
+      "expected": false,
+      "severity": "none",
+      "description": "Proposal dwell time should be similar between recent and historical cohorts.",
+      "metric": {
+        "historical_avg_dwell_days": 13.210526315789474,
+        "recent_avg_dwell_days": 15.555555555555555
+      }
+    },
+    {
+      "id": "outbound_conversion_deterioration",
+      "expected": false,
+      "severity": "none",
+      "description": "Outbound win rate should be stable across time.",
+      "metric": {
+        "historical_win_rate": 0.375,
+        "recent_win_rate": 0.3333333333333333
+      }
+    },
+    {
+      "id": "pipeline_concentration",
+      "expected": false,
+      "severity": "none",
+      "description": "Top 5 open deals should not dominate open pipeline value.",
+      "metric": {
+        "top5_fraction": 0.171225937183384
+      }
+    },
+    {
+      "id": "stale_deals",
+      "expected": false,
+      "severity": "none",
+      "description": "No meaningful cluster of stale OPEN deals is expected.",
+      "metric": {
+        "stale_deal_count": 0
+      }
+    },
+    {
+      "id": "unrealistic_close_dates",
+      "expected": false,
+      "severity": "none",
+      "description": "No early-stage deals with unrealistically-soon close dates are expected.",
+      "metric": {
+        "count": 0
+      }
+    },
+    {
+      "id": "sales_cycle_deterioration",
+      "expected": false,
+      "severity": "none",
+      "description": "Sales cycle length should be stable across time.",
+      "metric": {
+        "historical_avg_cycle_days": 51.23076923076923,
+        "recent_avg_cycle_days": 61.38095238095238
+      }
+    },
+    {
+      "id": "owner_bottleneck",
+      "expected": false,
+      "severity": "none",
+      "description": "No single owner should show a materially worse pattern than the others."
+    },
+    {
+      "id": "missing_source_data",
+      "expected": false,
+      "severity": "none",
+      "description": "Source should be populated across the dataset."
+    },
+    {
+      "id": "duplicate_records",
+      "expected": false,
+      "severity": "none",
+      "description": "No duplicate deal_ids are expected.",
+      "metric": {
+        "duplicate_deal_ids": []
+      }
+    },
+    {
+      "id": "invalid_dates",
+      "expected": false,
+      "severity": "none",
+      "description": "No expected_close_date should precede created_at.",
+      "metric": {
+        "count": 0
+      }
+    },
+    {
+      "id": "high_value_outliers",
+      "expected": false,
+      "severity": "none",
+      "description": "No extreme outlier deals are expected."
+    },
+    {
+      "id": "win_rate_deterioration",
+      "expected": false,
+      "severity": "none",
+      "description": "Win rate should be stable between historical and recent closed deals.",
+      "metric": {
+        "historical_win_rate": 0.35454545454545455,
+        "recent_win_rate": 0.35
+      }
+    }
+  ]
+}

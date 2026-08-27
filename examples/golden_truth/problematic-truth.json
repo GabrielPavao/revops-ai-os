@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "dataset": "demo-b2b-problematic.csv",
+  "purpose": "evaluation-only; not read by the analysis pipeline",
+  "company": "Northstar Cloud",
+  "analysis_date": "2026-06-30",
+  "recent_cutoff": "2026-04-01",
+  "findings": [
+    {
+      "id": "proposal_bottleneck",
+      "expected": true,
+      "severity": "high",
+      "description": "Recent deals (created <120 days ago) spend materially longer in the Proposal stage than the historical baseline.",
+      "metric": {
+        "historical_avg_dwell_days": 14.466666666666667,
+        "recent_avg_dwell_days": 45.05,
+        "cohort_sizes": {
+          "historical_count": 15,
+          "recent_count": 20
+        }
+      }
+    },
+    {
+      "id": "outbound_conversion_deterioration",
+      "expected": true,
+      "severity": "high",
+      "description": "Outbound win rate has dropped materially in the recent window (last 90 days) compared with its historical rate.",
+      "metric": {
+        "historical_win_rate": 0.35,
+        "recent_win_rate": 0.06666666666666667,
+        "source": "Outbound",
+        "historical_won": 7,
+        "historical_lost": 13,
+        "recent_won": 1,
+        "recent_lost": 14
+      }
+    },
+    {
+      "id": "pipeline_concentration",
+      "expected": true,
+      "severity": "high",
+      "description": "The top 5 open opportunities represent ~35-45% of total open pipeline value.",
+      "metric": {
+        "top5_fraction": 0.3999999902407285,
+        "target_range": [
+          0.35,
+          0.45
+        ],
+        "deal_ids": [
+          "NC-00071",
+          "NC-00072",
+          "NC-00073",
+          "NC-00074",
+          "NC-00075"
+        ]
+      }
+    },
+    {
+      "id": "stale_deals",
+      "expected": true,
+      "severity": "medium",
+      "description": "A meaningful group of OPEN deals has last_activity_at at least 90 days old.",
+      "metric": {
+        "stale_deal_count": 20,
+        "deal_ids": [
+          "NC-00001",
+          "NC-00002",
+          "NC-00003",
+          "NC-00004",
+          "NC-00005",
+          "NC-00026",
+          "NC-00027",
+          "NC-00028",
+          "NC-00029",
+          "NC-00030",
+          "NC-00051",
+          "NC-00052",
+          "NC-00053",
+          "NC-00054",
+          "NC-00055",
+          "NC-00071",
+          "NC-00072",
+          "NC-00073",
+          "NC-00074",
+          "NC-00075"
+        ]
+      }
+    },
+    {
+      "id": "unrealistic_close_dates",
+      "expected": true,
+      "severity": "medium",
+      "description": "Some early-stage (Qualification/Discovery) OPEN deals have expected_close_date within 14 days of the analysis date.",
+      "metric": {
+        "count": 10,
+        "deal_ids": [
+          "NC-00006",
+          "NC-00007",
+          "NC-00008",
+          "NC-00009",
+          "NC-00010",
+          "NC-00031",
+          "NC-00032",
+          "NC-00033",
+          "NC-00034",
+          "NC-00035"
+        ]
+      }
+    },
+    {
+      "id": "sales_cycle_deterioration",
+      "expected": true,
+      "severity": "high",
+      "description": "Recent WON deals took materially longer to close than historical WON deals.",
+      "metric": {
+        "historical_avg_cycle_days": 52.57142857142857,
+        "recent_avg_cycle_days": 113.83333333333333
+      }
+    },
+    {
+      "id": "owner_bottleneck",
+      "expected": true,
+      "severity": "medium",
+      "description": "Owner 'Diego' shows elevated deal aging and a materially weaker win rate than other owners.",
+      "metric": {
+        "owner": "Diego",
+        "owner_win_rates": {
+          "Ana": 0.34210526315789475,
+          "Bruno": 0.3333333333333333,
+          "Carla": 0.32432432432432434,
+          "Diego": 0.16666666666666666,
+          "Eduardo": 0.34210526315789475
+        },
+        "owner_stale_share": {
+          "Ana": 0.1,
+          "Bruno": 0.1,
+          "Carla": 0.1,
+          "Diego": 0.55,
+          "Eduardo": 0.15
+        }
+      }
+    },
+    {
+      "id": "missing_source_data",
+      "expected": true,
+      "severity": "low",
+      "description": "Approximately 18% of recently-created deals have a missing source value.",
+      "metric": {
+        "fraction": 0.1875,
+        "target_fraction": 0.18,
+        "deal_ids": [
+          "NC-00006",
+          "NC-00009",
+          "NC-00011",
+          "NC-00012",
+          "NC-00014",
+          "NC-00019",
+          "NC-00020",
+          "NC-00032",
+          "NC-00034"
+        ]
+      }
+    },
+    {
+      "id": "duplicate_records",
+      "expected": true,
+      "severity": "low",
+      "description": "A small controlled number of deal_ids appear more than once.",
+      "metric": {
+        "duplicate_deal_ids": [
+          "NC-00076",
+          "NC-00151",
+          "NC-00226"
+        ]
+      }
+    },
+    {
+      "id": "invalid_dates",
+      "expected": true,
+      "severity": "medium",
+      "description": "A small controlled number of deals have expected_close_date earlier than created_at.",
+      "metric": {
+        "count": 4,
+        "deal_ids": [
+          "NC-00051",
+          "NC-00052",
+          "NC-00053",
+          "NC-00054"
+        ]
+      }
+    },
+    {
+      "id": "high_value_outliers",
+      "expected": true,
+      "severity": "low",
+      "description": "2-3+ open opportunities are materially above the typical deal size.",
+      "metric": {
+        "count": 5,
+        "deal_ids": [
+          "NC-00071",
+          "NC-00072",
+          "NC-00073",
+          "NC-00074",
+          "NC-00075"
+        ]
+      }
+    },
+    {
+      "id": "win_rate_deterioration",
+      "expected": true,
+      "severity": "high",
+      "description": "Recent closed deals show a meaningfully lower win rate than historical closed deals.",
+      "metric": {
+        "historical_win_rate": 0.38181818181818183,
+        "recent_win_rate": 0.2
+      }
+    }
+  ]
+}
