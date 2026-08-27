@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "revops-ai-os"
+version = "0.1.0"
+description = "Open-source Revenue Intelligence framework for B2B companies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "License TBD" }
+authors = [{ name = "RevOps AI OS contributors" }]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "polars>=1.9",
+    "duckdb>=1.1",
+    "pydantic>=2.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/revops_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

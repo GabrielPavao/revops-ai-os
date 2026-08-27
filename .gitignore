@@ -1,0 +1,40 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local customer / CRM data (never commit real customer data)
+examples/datasets/local/
+*.customer.csv
+*.crm-export.csv
+
+# Do not ignore official synthetic example datasets or golden truth fixtures
+!examples/datasets/**
+!examples/golden_truth/**
